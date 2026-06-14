@@ -296,3 +296,129 @@ td span {
   color: #0369a1;
   font-weight: 700;
 }
+
+.compare-bar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  margin-top: 24px;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  background: #f0fdfa;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  padding: 14px;
+}
+
+.compare-bar p {
+  margin: 4px 0 0;
+  color: #475569;
+}
+
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #99f6e4;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 6px 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.selected-chip button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+}
+
+.compare-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f766e;
+  color: #ffffff;
+  padding: 8px 14px;
+  font-weight: 800;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  background: #94a3b8;
+}
+
+.compare-view {
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.compare-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.compare-scroll {
+  overflow-x: auto;
+}
+
+.compare-table {
+  min-width: 760px;
+}
+
+.compare-table th span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.group-row th {
+  background: #f1f5f9;
+  color: #0f766e;
+}
+
+.difference-row td,
+.difference-row th {
+  background: #fffbeb;
+}
+
+@media (max-width: 860px) {
+  .compare-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-actions {
+    justify-content: space-between;
+  }
+}

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 
@@ -37,7 +37,8 @@ describe("App dashboard", () => {
     const firstSelection = screen.getAllByRole("checkbox", { name: /select/i })[0];
     await user.click(firstSelection);
 
-    expect(screen.getByText(/1 selected/i)).toBeInTheDocument();
+    const compareBar = screen.getByRole("complementary", { name: /selected programs/i });
+    expect(within(compareBar).getByText(/1 selected/i)).toBeInTheDocument();
   });
 
   it("sorts table rows by school name", async () => {
@@ -47,5 +48,29 @@ describe("App dashboard", () => {
     await user.selectOptions(screen.getByLabelText(/sort results/i), "schoolName:asc");
 
     expect(screen.getByText(/sorted by school name/i)).toBeInTheDocument();
+  });
+
+  it("opens comparison after selecting two programs", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const checkboxes = screen.getAllByRole("checkbox", { name: /select/i });
+    await user.click(checkboxes[0]);
+    await user.click(checkboxes[1]);
+    await user.click(screen.getByRole("button", { name: /compare selected programs/i }));
+
+    expect(screen.getByRole("heading", { name: /program comparison/i })).toBeInTheDocument();
+    expect(screen.getByText(/school information/i)).toBeInTheDocument();
+    expect(screen.getByText(/^enrollment$/i)).toBeInTheDocument();
+  });
+
+  it("prevents comparing fewer than two programs", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getAllByRole("checkbox", { name: /select/i })[0]);
+
+    expect(screen.getByRole("button", { name: /compare selected programs/i })).toBeDisabled();
+    expect(screen.getByText(/select 1 more program/i)).toBeInTheDocument();
   });
 });
