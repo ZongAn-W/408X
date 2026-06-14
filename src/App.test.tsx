@@ -73,4 +73,20 @@ describe("App dashboard", () => {
     expect(screen.getByRole("button", { name: /compare selected programs/i })).toBeDisabled();
     expect(screen.getByText(/select 1 more program/i)).toBeInTheDocument();
   });
+
+  it("keeps the comparison selection capped at four programs", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const checkboxes = screen.getAllByRole("checkbox", { name: /select/i });
+    await user.click(checkboxes[0]);
+    await user.click(checkboxes[1]);
+    await user.click(checkboxes[2]);
+    await user.click(checkboxes[3]);
+    await user.click(checkboxes[4]);
+
+    const compareBar = screen.getByRole("complementary", { name: /selected programs/i });
+    expect(within(compareBar).getByText(/4 selected/i)).toBeInTheDocument();
+    expect(within(compareBar).getByText(/ready to compare 4 programs/i)).toBeInTheDocument();
+  });
 });
