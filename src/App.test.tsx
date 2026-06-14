@@ -29,4 +29,23 @@ describe("App dashboard", () => {
 
     expect(screen.getByText(/no matching programs/i)).toBeInTheDocument();
   });
+
+  it("selects programs from the results table", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const firstSelection = screen.getAllByRole("checkbox", { name: /select/i })[0];
+    await user.click(firstSelection);
+
+    expect(screen.getByText(/1 selected/i)).toBeInTheDocument();
+  });
+
+  it("sorts table rows by school name", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.selectOptions(screen.getByLabelText(/sort results/i), "schoolName:asc");
+
+    expect(screen.getByText(/sorted by school name/i)).toBeInTheDocument();
+  });
 });

@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { EmptyState } from "./components/EmptyState";
 import { FilterPanel } from "./components/FilterPanel";
+import { ProgramTable } from "./components/ProgramTable";
 import { SummaryStats } from "./components/SummaryStats";
 import { PROGRAMS } from "./data/programs";
 import {
   DEFAULT_FILTERS,
   DEFAULT_SORT,
+  canSelectProgram,
   filterPrograms,
   getAvailableFilterOptions,
   sortPrograms,
@@ -15,7 +17,8 @@ import type { FilterState, SortState } from "./types/program";
 
 export default function App() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
-  const [sort] = useState<SortState>(DEFAULT_SORT);
+  const [sort, setSort] = useState<SortState>(DEFAULT_SORT);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const filterOptions = useMemo(() => getAvailableFilterOptions(PROGRAMS), []);
   const filteredPrograms = useMemo(
@@ -24,13 +27,28 @@ export default function App() {
   );
   const stats = useMemo(() => summarizePrograms(filteredPrograms), [filteredPrograms]);
 
+  function toggleSelected(programId: string) {
+    setSelectedIds((current) => {
+      if (current.includes(programId)) {
+        return current.filter((id) => id !== programId);
+      }
+      if (!canSelectProgram(current, programId)) {
+        return current;
+      }
+      return [...current, programId];
+    });
+  }
+
   return (
     <div className="app-layout">
       <FilterPanel
         filters={filters}
         options={filterOptions}
         onChange={setFilters}
-        onReset={() => setFilters(DEFAULT_FILTERS)}
+        onReset={() => {
+          setFilters(DEFAULT_FILTERS);
+          setSelectedIds([]);
+        }}
       />
 
       <main className="dashboard-main">
@@ -52,10 +70,13 @@ export default function App() {
             description="Adjust the filters or clear the search query to see more results."
           />
         ) : (
-          <section className="table-shell">
-            <h2>Program results</h2>
-            <p>{filteredPrograms.length} programs match the current filters.</p>
-          </section>
+          <ProgramTable
+            programs={filteredPrograms}
+            selectedIds={selectedIds}
+            sort={sort}
+            onSortChange={setSort}
+            onToggleSelected={toggleSelected}
+          />
         )}
       </main>
     </div>
