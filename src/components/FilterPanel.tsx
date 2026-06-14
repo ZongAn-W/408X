@@ -31,25 +31,25 @@ export function FilterPanel({
   }
 
   return (
-    <aside className="filter-panel" aria-label="Program filters">
+    <aside className="filter-panel" aria-label="专业筛选">
       <div className="panel-heading">
-        <h2>Filters</h2>
+        <h2>筛选</h2>
         <button className="text-button" type="button" onClick={onReset}>
-          Reset
+          重置
         </button>
       </div>
 
       <label>
-        Search programs
+        搜索院校或专业
         <input
           value={filters.query}
           onChange={(event) => update("query", event.target.value)}
-          placeholder="School, major, city, subject"
+          placeholder="院校、专业、城市、科目"
         />
       </label>
 
       <label>
-        Year
+        年份
         <select
           value={filters.year}
           onChange={(event) =>
@@ -59,7 +59,7 @@ export function FilterPanel({
             )
           }
         >
-          <option value="all">All years</option>
+          <option value="all">全部年份</option>
           {options.years.map((year) => (
             <option key={year} value={year}>
               {year}
@@ -69,12 +69,12 @@ export function FilterPanel({
       </label>
 
       <label>
-        Province
+        省份
         <select
           value={filters.province}
           onChange={(event) => update("province", event.target.value)}
         >
-          <option value="all">All provinces</option>
+          <option value="all">全部省份</option>
           {options.provinces.map((province) => (
             <option key={province} value={province}>
               {province}
@@ -84,14 +84,14 @@ export function FilterPanel({
       </label>
 
       <label>
-        School level
+        院校层次
         <select
           value={filters.schoolLevel}
           onChange={(event) =>
             update("schoolLevel", event.target.value as FilterState["schoolLevel"])
           }
         >
-          <option value="all">All levels</option>
+          <option value="all">全部层次</option>
           {options.schoolLevels.map((level) => (
             <option key={level} value={level}>
               {SCHOOL_LEVEL_LABELS[level]}
@@ -101,14 +101,14 @@ export function FilterPanel({
       </label>
 
       <label>
-        School type
+        院校类型
         <select
           value={filters.schoolType}
           onChange={(event) =>
             update("schoolType", event.target.value as FilterState["schoolType"])
           }
         >
-          <option value="all">All types</option>
+          <option value="all">全部类型</option>
           {options.schoolTypes.map((type) => (
             <option key={type} value={type}>
               {SCHOOL_TYPE_LABELS[type]}
@@ -118,28 +118,28 @@ export function FilterPanel({
       </label>
 
       <label>
-        Professional course
+        专业课
         <select
           value={filters.uses408}
           onChange={(event) =>
             update("uses408", event.target.value as FilterState["uses408"])
           }
         >
-          <option value="all">All courses</option>
-          <option value="yes">408 only</option>
-          <option value="no">Non-408 only</option>
+          <option value="all">全部专业课</option>
+          <option value="yes">仅 408</option>
+          <option value="no">非 408</option>
         </select>
       </label>
 
       <label>
-        Degree type
+        学位类型
         <select
           value={filters.degreeType}
           onChange={(event) =>
             update("degreeType", event.target.value as FilterState["degreeType"])
           }
         >
-          <option value="all">All degree types</option>
+          <option value="all">全部学位类型</option>
           {options.degreeTypes.map((type) => (
             <option key={type} value={type}>
               {DEGREE_TYPE_LABELS[type]}
@@ -149,14 +149,14 @@ export function FilterPanel({
       </label>
 
       <label>
-        Study mode
+        学习方式
         <select
           value={filters.studyMode}
           onChange={(event) =>
             update("studyMode", event.target.value as FilterState["studyMode"])
           }
         >
-          <option value="all">All modes</option>
+          <option value="all">全部方式</option>
           {options.studyModes.map((mode) => (
             <option key={mode} value={mode}>
               {STUDY_MODE_LABELS[mode]}
@@ -167,7 +167,7 @@ export function FilterPanel({
 
       <div className="range-row">
         <label>
-          Min enrollment
+          最低招生数
           <input
             min={0}
             type="number"
@@ -176,7 +176,7 @@ export function FilterPanel({
           />
         </label>
         <label>
-          Max enrollment
+          最高招生数
           <input
             min={0}
             type="number"

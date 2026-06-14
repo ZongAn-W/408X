@@ -151,10 +151,10 @@ describe("selection helpers", () => {
   });
 
   it("explains compare readiness", () => {
-    expect(getSelectionMessage(0)).toBe("Select at least 2 programs to compare.");
-    expect(getSelectionMessage(1)).toBe("Select 1 more program to compare.");
-    expect(getSelectionMessage(2)).toBe("Ready to compare 2 programs.");
-    expect(getSelectionMessage(4)).toBe("Ready to compare 4 programs.");
+    expect(getSelectionMessage(0)).toBe("至少选择 2 个专业开始对比。");
+    expect(getSelectionMessage(1)).toBe("再选择 1 个专业即可对比。");
+    expect(getSelectionMessage(2)).toBe("可对比 2 个专业。");
+    expect(getSelectionMessage(4)).toBe("可对比 4 个专业。");
   });
 });
 

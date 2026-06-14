@@ -140,10 +140,10 @@ export function canSelectProgram(
 }
 
 export function getSelectionMessage(selectedCount: number): string {
-  if (selectedCount === 0) return "Select at least 2 programs to compare.";
-  if (selectedCount === 1) return "Select 1 more program to compare.";
-  if (selectedCount <= 4) return `Ready to compare ${selectedCount} programs.`;
-  return "Only 4 programs can be compared at once.";
+  if (selectedCount === 0) return "至少选择 2 个专业开始对比。";
+  if (selectedCount === 1) return "再选择 1 个专业即可对比。";
+  if (selectedCount <= 4) return `可对比 ${selectedCount} 个专业。`;
+  return "一次最多对比 4 个专业。";
 }
 
 export function getAvailableFilterOptions(programs: ProgramRecord[]) {

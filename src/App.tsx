@@ -69,10 +69,10 @@ export default function App() {
       <main className="dashboard-main">
         <header className="page-header">
           <div>
-            <p className="eyebrow">Program-level admissions explorer</p>
-            <h1>408 Admissions Dashboard</h1>
+            <p className="eyebrow">院校专业级招生信息检索</p>
+            <h1>408 招生看板</h1>
             <p>
-              Showing {filters.uses408 === "yes" ? "408 programs only" : "all matching programs"}.
+              {filters.uses408 === "yes" ? "仅显示 408 专业" : "显示所有匹配专业"}。
             </p>
           </div>
         </header>
@@ -83,8 +83,8 @@ export default function App() {
           <CompareView programs={selectedPrograms} onClose={() => setShowComparison(false)} />
         ) : filteredPrograms.length === 0 ? (
           <EmptyState
-            title="No matching programs"
-            description="Adjust the filters or clear the search query to see more results."
+            title="没有匹配的专业"
+            description="调整筛选条件，或清空搜索关键词后再试。"
           />
         ) : (
           <ProgramTable

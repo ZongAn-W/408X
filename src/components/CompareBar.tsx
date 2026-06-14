@@ -18,18 +18,18 @@ export function CompareBar({
   const canCompare = selectedPrograms.length >= 2;
 
   return (
-    <aside className="compare-bar" aria-label="Selected programs">
+    <aside className="compare-bar" aria-label="已选专业">
       <div>
-        <strong>{selectedPrograms.length} selected</strong>
+        <strong>已选 {selectedPrograms.length} 个</strong>
         <p>{getSelectionMessage(selectedPrograms.length)}</p>
       </div>
 
-      <div className="selected-chips" aria-label="Selected program list">
+      <div className="selected-chips" aria-label="已选专业列表">
         {selectedPrograms.map((program) => (
           <span className="selected-chip" key={program.id}>
             {program.schoolName} / {program.majorCode}
             <button
-              aria-label={`Remove ${program.schoolName} ${program.majorName}`}
+              aria-label={`移除 ${program.schoolName} ${program.majorName}`}
               type="button"
               onClick={() => onRemove(program.id)}
             >
@@ -41,7 +41,7 @@ export function CompareBar({
 
       <div className="compare-actions">
         <button className="text-button" type="button" onClick={onClear}>
-          Clear
+          清空
         </button>
         <button
           className="primary-button"
@@ -50,7 +50,7 @@ export function CompareBar({
           onClick={onCompare}
         >
           <GitCompare aria-hidden="true" size={18} />
-          Compare selected programs
+          对比已选专业
         </button>
       </div>
     </aside>

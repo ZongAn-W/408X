@@ -21,32 +21,32 @@ const SORT_OPTIONS: Array<{
 }> = [
   {
     value: "plannedEnrollment:desc",
-    label: "Enrollment high to low",
+    label: "计划招生从高到低",
     sort: { key: "plannedEnrollment", direction: "desc" },
   },
   {
     value: "plannedEnrollment:asc",
-    label: "Enrollment low to high",
+    label: "计划招生从低到高",
     sort: { key: "plannedEnrollment", direction: "asc" },
   },
   {
     value: "schoolName:asc",
-    label: "School name",
+    label: "院校名称",
     sort: { key: "schoolName", direction: "asc" },
   },
   {
     value: "majorCode:asc",
-    label: "Major code",
+    label: "专业代码",
     sort: { key: "majorCode", direction: "asc" },
   },
   {
     value: "location:asc",
-    label: "Location",
+    label: "地区",
     sort: { key: "location", direction: "asc" },
   },
   {
     value: "schoolLevel:asc",
-    label: "School level",
+    label: "院校层次",
     sort: { key: "schoolLevel", direction: "asc" },
   },
 ];
@@ -66,14 +66,14 @@ export function ProgramTable({
     <section className="table-shell" aria-labelledby="program-results-heading">
       <div className="table-toolbar">
         <div>
-          <h2 id="program-results-heading">Program results</h2>
+          <h2 id="program-results-heading">专业结果</h2>
           <p>
-            {programs.length} programs match the current filters. {selectedIds.length} selected.
+            当前筛选匹配 {programs.length} 个专业，已选 {selectedIds.length} 个。
           </p>
         </div>
         <label className="sort-control">
           <ArrowUpDown aria-hidden="true" size={18} />
-          Sort results
+          结果排序
           <select
             value={sortValue(sort)}
             onChange={(event) => {
@@ -93,22 +93,22 @@ export function ProgramTable({
       </div>
 
       <p className="sort-status" aria-live="polite">
-        Sorted by{" "}
-        {SORT_OPTIONS.find((option) => option.value === sortValue(sort))?.label.toLowerCase()}.
+        当前按{SORT_OPTIONS.find((option) => option.value === sortValue(sort))?.label}
+        排序。
       </p>
 
       <div className="table-scroll">
         <table>
           <thead>
             <tr>
-              <th scope="col">Select</th>
-              <th scope="col">School</th>
-              <th scope="col">Location</th>
-              <th scope="col">Level</th>
-              <th scope="col">College / Major</th>
-              <th scope="col">Course</th>
-              <th scope="col">Enrollment</th>
-              <th scope="col">Details</th>
+              <th scope="col">选择</th>
+              <th scope="col">院校</th>
+              <th scope="col">地区</th>
+              <th scope="col">层次</th>
+              <th scope="col">学院 / 专业</th>
+              <th scope="col">专业课</th>
+              <th scope="col">计划招生</th>
+              <th scope="col">详情</th>
             </tr>
           </thead>
           <tbody>
@@ -118,7 +118,7 @@ export function ProgramTable({
                 <tr key={program.id} className={selected ? "selected-row" : undefined}>
                   <td>
                     <input
-                      aria-label={`Select ${program.schoolName} ${program.majorName}`}
+                      aria-label={`选择 ${program.schoolName} ${program.majorName}`}
                       checked={selected}
                       type="checkbox"
                       onChange={() => onToggleSelected(program.id)}
@@ -140,33 +140,33 @@ export function ProgramTable({
                   </td>
                   <td>
                     <span className={program.uses408 ? "pill pill-green" : "pill pill-gray"}>
-                      {program.uses408 ? "408" : "Non-408"}
+                      {program.uses408 ? "408" : "非 408"}
                     </span>
                     <span>{program.examSubjects.professionalCourse}</span>
                   </td>
                   <td className="numeric">{program.plannedEnrollment}</td>
                   <td>
                     <details>
-                      <summary>Open</summary>
+                      <summary>展开</summary>
                       <dl className="details-grid">
                         <div>
-                          <dt>Degree</dt>
+                          <dt>学位</dt>
                           <dd>{DEGREE_TYPE_LABELS[program.degreeType]}</dd>
                         </div>
                         <div>
-                          <dt>Mode</dt>
+                          <dt>方式</dt>
                           <dd>{STUDY_MODE_LABELS[program.studyMode]}</dd>
                         </div>
                         <div>
-                          <dt>Recommended exemption</dt>
-                          <dd>{program.recommendedExemption ?? "Unknown"}</dd>
+                          <dt>推免名额</dt>
+                          <dd>{program.recommendedExemption ?? "未知"}</dd>
                         </div>
                         <div>
-                          <dt>Notes</dt>
-                          <dd>{program.notes ?? "No notes"}</dd>
+                          <dt>备注</dt>
+                          <dd>{program.notes ?? "暂无备注"}</dd>
                         </div>
                         <div>
-                          <dt>Source</dt>
+                          <dt>来源</dt>
                           <dd>
                             {program.officialUrl ? (
                               <a
@@ -174,10 +174,10 @@ export function ProgramTable({
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                Official link <ExternalLink aria-hidden="true" size={14} />
+                                官方链接 <ExternalLink aria-hidden="true" size={14} />
                               </a>
                             ) : (
-                              "No link"
+                              "暂无链接"
                             )}
                           </dd>
                         </div>

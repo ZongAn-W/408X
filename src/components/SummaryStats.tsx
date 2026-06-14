@@ -6,14 +6,14 @@ interface SummaryStatsProps {
 
 export function SummaryStats({ stats }: SummaryStatsProps) {
   const items = [
-    ["Matched schools", stats.schoolCount],
-    ["Matched programs", stats.programCount],
-    ["408 programs", stats.uses408Count],
-    ["Planned enrollment", stats.plannedEnrollmentTotal],
+    ["匹配院校", stats.schoolCount],
+    ["匹配专业", stats.programCount],
+    ["408 专业", stats.uses408Count],
+    ["计划招生", stats.plannedEnrollmentTotal],
   ];
 
   return (
-    <section className="summary-grid" aria-label="Summary metrics">
+    <section className="summary-grid" aria-label="汇总指标">
       {items.map(([label, value]) => (
         <article className="summary-card" key={label}>
           <span>{label}</span>
